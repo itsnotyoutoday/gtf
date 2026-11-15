@@ -1,34 +1,34 @@
  Damage Control  -  SS Booty King                                                                      Tab: screen keys
-DAMAGE CONTROL  -  hull 806.16 / 875.00
-TEAMS                                                                                     Damage statistics
-  T1  crew 10  Hull                              ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄                      Port_Nacelle    ██████████▎░
-  T2  crew 10  Hull                              ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▄                    Starboard_Nacel ██████████▎░
-  T3  crew 10  Hull                             ▄▄       ▀▀▀▀
-  T4  crew 10  Hull                        ▄▄▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▄▄▄▄▄▄▄▄▄▄
-  T5  crew 10  Hull                    ▄▄▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▄▄▄
-ASSIGN TO                           ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  ▀▀▀▀▀
-  Hull                                 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-  Port_Nacelle                             ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-  Starboard_Nacelle                             ▀▀       ▀▀▀▀
-                                                 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▄
-                                                 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
-Enter: choose a team          zone: hull
-Hull integrity
+
+                                                                                       ▄▀▀▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
+                                                                                       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+                                                                                    ▄▄▀▀▄▄▄▄▄▄▀▀▀▄▄▄▄▄▄
+                                                                                ▄▄▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▄▄
+                                                                             ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  ▀▀▀▀
+                                                                                ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+                                                                                    ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+                                                                                       ▄▄▄▄▄▄▄▀▀▀▄▄▄▄▄▄▄
+                                                                                       ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+
+                                                                        zone: hull
+                                                                        DAMAGE CONTROL  -  hull 806.16 / 875.00
+                                                                        TEAMS                   ASSIGN TO
+                                                                          T1  crew 10  Hull       Hull
+                                                                          T2  crew 10  Hull       Port_Nacelle
+                                                                          T3  crew 10  Hull       Starboard_Nacelle
+                                                                        Enter: choose a team
+                                                                        Damage statistics
+                                                                          Port_Nacelle      ███████████████▌░░ 86.40/100
+                                                                          Starboard_Nacelle ███████████████▌░░ 86.40/100
+
+
+
+                                                                        Hull integrity
                                                                                                                        ▆
                                                                                                                        █
                                                                                                                        █
-
-
-
-
-
-
-
-
-
-
-
 
 
 

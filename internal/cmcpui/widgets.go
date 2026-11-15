@@ -62,8 +62,14 @@ func leafSize(b *pack.BoundNode, w int) (int, int) {
 		if w > 0 && w < 31 {
 			return w, max(5, w/2)
 		}
+		if w >= 31 {
+			return w, min(w/2, 16)
+		}
 		return 31, 15
 	case "viewscreen":
+		if w >= 36 {
+			return w, max(10, min(w*3/10, 14))
+		}
 		return 40, 12
 	case "schematic":
 		return 36, 14
@@ -185,9 +191,17 @@ func (d *drawer) draw(p placed) {
 	case "helm-controls":
 		d.helmControls(b, r, foc)
 	case "radar", "scope":
-		d.radar(b, r, foc)
+		if d.env.ASCII {
+			d.radarText(b, r, foc)
+		} else {
+			d.radar(b, r, foc)
+		}
 	case "viewscreen":
-		d.viewscreen(b, r)
+		if d.env.ASCII {
+			d.viewscreenText(b, r)
+		} else {
+			d.viewscreen(b, r)
+		}
 	case "schematic":
 		d.schematic(b, r, foc)
 	case "contact-picker":

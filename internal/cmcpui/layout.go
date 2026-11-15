@@ -52,7 +52,8 @@ func Draw(root *pack.BoundNode, w, h int, env Env, st *State) *Frame {
 	if side := sidebarWidth(env.Layout, w, h); side > 0 {
 		// Wide terminal: the game's output gets the whole left side at full height and every widget
 		// is stacked in a column on the right (spec 6.13: the cell class reflows the screen).
-		if rest := stripText(root); rest != nil && (env.Layout == "side" || contentFits(rest, side, h-1)) {
+		if rest := stripText(root); rest != nil && (env.Layout == "side" || contentFits(pictureFirst(rest), side, h-1)) {
+			rest = pictureFirst(rest)
 			a.sidebar = true
 			a.arrange(rest, Rect{X: w - side, Y: 1, W: side, H: h - 1}, true)
 			a.text, a.hasTxt = Rect{X: 0, Y: 1, W: w - side - 1, H: h - 1}, true
@@ -162,7 +163,18 @@ func (a *arranger) arrange(b *pack.BoundNode, r Rect, top bool) {
 				need += g
 			}
 		}
-		if need > r.W && len(kids) > 1 {
+		if need > r.W && len(kids) > 1 && smallControls(kids) {
+			// a row of buttons wraps onto more lines instead of becoming a tall column
+			x, y := r.X, r.Y
+			for _, k := range kids {
+				kw, _ := intrinsic(k, r.W)
+				if x > r.X && x+kw > r.X+r.W {
+					x, y = r.X, y+1
+				}
+				a.arrange(k, Rect{X: x, Y: y, W: min(kw, r.W), H: 1}, false)
+				x += kw + g
+			}
+		} else if need > r.W && len(kids) > 1 {
 			a.flow(kids, r, false, gapY(b.Layout.Gap))
 		} else {
 			a.flow(kids, r, true, g)
@@ -361,6 +373,18 @@ func intrinsic(b *pack.BoundNode, w int) (int, int) {
 		px, py := cellsX(b.Layout.Pad), cellsY(b.Layout.Pad)
 		var iw, ih int
 		dir := b.Layout.Dir
+		if dir == "row" && w > 0 && len(kids) > 1 && minWidth(b) > w && smallControls(kids) {
+			// wrapped lines of controls
+			x, lines := 0, 1
+			for _, k := range kids {
+				kw, _ := intrinsic(k, w)
+				if x > 0 && x+kw > w {
+					x, lines = 0, lines+1
+				}
+				x += kw + gapX(b.Layout.Gap)
+			}
+			return w, lines + 2*cellsY(b.Layout.Pad)
+		}
 		if dir == "row" && w > 0 && len(kids) > 1 && minWidth(b) > w {
 			dir = "col" // the row is stacked (spec 6.13), so it is as tall as its children together
 		}
@@ -437,15 +461,73 @@ func minWidth(b *pack.BoundNode) int {
 	return min(iw, 14)
 }
 
-// sidebarWidth is the width of the widget column of the optional side layout (%cmcp_layout side:
-// the output on the whole left, every widget stacked on the right), 0 for the default top layout:
-// a compact band of widgets (viewscreen, radar, controls as the pack arranges them) over a text
-// pane that takes all the remaining area.
+// sidebarWidth is the width of the widget column of the side layout, 0 for the top band layout.
+// Side is the default on a wide terminal (the game's output keeps the whole left side at full
+// height, the widgets stack on the right: pictures first, the data below them); "top" forces the
+// band over the output, "side" forces the column even on a narrow terminal.
 func sidebarWidth(mode string, w, h int) int {
-	if mode != "side" || w < 80 || h < 16 {
+	switch mode {
+	case "top":
 		return 0
+	case "side":
+		if w < 80 || h < 16 {
+			return 0
+		}
+	default:
+		if w < 100 || h < 20 {
+			return 0
+		}
 	}
-	return max(36, min(52, w*4/10))
+	return max(40, min(56, w*4/10))
+}
+
+// pictureWidget says whether a widget is a picture (viewscreen, radar...) that leads the column.
+func pictureWidget(w string) bool {
+	switch w {
+	case "viewscreen", "radar", "scope", "schematic", "sector-map":
+		return true
+	}
+	return false
+}
+
+// pictureFirst returns the tree with its pictures moved to the front of a single column: the
+// radar or viewscreen on top, the sensor and weapon data below it.
+func pictureFirst(rest *pack.BoundNode) *pack.BoundNode {
+	var pics []*pack.BoundNode
+	var strip func(b *pack.BoundNode) *pack.BoundNode
+	strip = func(b *pack.BoundNode) *pack.BoundNode {
+		if !isContainer(b) {
+			if pictureWidget(b.Widget) {
+				pics = append(pics, b)
+				return nil
+			}
+			return b
+		}
+		c := *b
+		c.Children = nil
+		for _, k := range b.Children {
+			if s := strip(k); s != nil {
+				c.Children = append(c.Children, s)
+			}
+		}
+		if len(c.Children) == 0 {
+			return nil
+		}
+		return &c
+	}
+	body := strip(rest)
+	col := *rest
+	col.Layout = pack.Layout{Dir: "col", Gap: rest.Layout.Gap}
+	col.Children = nil
+	for _, p := range pics {
+		q := *p
+		q.Layout.Weight, q.Layout.HasSize = 0, false
+		col.Children = append(col.Children, &q)
+	}
+	if body != nil {
+		col.Children = append(col.Children, body)
+	}
+	return &col
 }
 
 // stripText returns a copy of the tree without its textport (nil if nothing is left).
@@ -476,5 +558,20 @@ func stripText(b *pack.BoundNode) *pack.BoundNode {
 // size once the big pictures shrink to a minimum: otherwise the top layout is better.
 func contentFits(rest *pack.BoundNode, w, h int) bool {
 	_, ih := intrinsic(rest, w)
-	return ih <= h
+	return ih <= h*4/3
+}
+
+// smallControls reports whether every child is a button, toggle or short label (a row of them wraps).
+func smallControls(kids []*pack.BoundNode) bool {
+	for _, k := range kids {
+		if isContainer(k) {
+			return false
+		}
+		switch k.Widget {
+		case "button", "toggle", "label":
+		default:
+			return false
+		}
+	}
+	return true
 }

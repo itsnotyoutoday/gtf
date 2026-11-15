@@ -502,7 +502,7 @@ func (d *drawer) radarKeys(b *pack.BoundNode) func(Key) ([]Event, bool) {
 	}
 }
 
-func (d *drawer) radar(b *pack.BoundNode, r Rect, foc bool) {
+func (d *drawer) radarText(b *pack.BoundNode, r Rect, foc bool) {
 	th := d.env.Theme
 	ws := d.st.ws(b.Node.Path)
 	bl := d.blips(b)
@@ -589,7 +589,7 @@ func hash(i int) uint32 {
 	return x
 }
 
-func (d *drawer) viewscreen(b *pack.BoundNode, r Rect) {
+func (d *drawer) viewscreenText(b *pack.BoundNode, r Rect) {
 	th := d.env.Theme
 	seed := 0
 	for _, c := range str(prop(b, "scene")) {
