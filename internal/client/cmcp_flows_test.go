@@ -8,9 +8,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/itsnotyoutoday/cmcp/go/frame"
-	"github.com/itsnotyoutoday/cmcp/go/msg"
-	"github.com/itsnotyoutoday/cmcp/go/session"
+	"github.com/itsnotyoutoday/cmcp/sdks/go/frame"
+	"github.com/itsnotyoutoday/cmcp/sdks/go/msg"
+	"github.com/itsnotyoutoday/cmcp/sdks/go/session"
 	"github.com/itsnotyoutoday/gtf/internal/layout"
 	"github.com/itsnotyoutoday/gtfparser"
 )

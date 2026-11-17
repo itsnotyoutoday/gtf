@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/itsnotyoutoday/cmcp/go/pack"
+	"github.com/itsnotyoutoday/cmcp/sdks/go/pack"
 )
 
 // The concourse is a world.place screen of core widgets only (spec 20.7): it must draw with no

@@ -13,8 +13,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/itsnotyoutoday/cmcp/go/msg"
-	"github.com/itsnotyoutoday/cmcp/go/session"
+	"github.com/itsnotyoutoday/cmcp/sdks/go/msg"
+	"github.com/itsnotyoutoday/cmcp/sdks/go/session"
 	"github.com/itsnotyoutoday/gtfparser"
 )
 

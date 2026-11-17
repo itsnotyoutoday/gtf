@@ -7,9 +7,9 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/itsnotyoutoday/cmcp/go/focus"
+	"github.com/itsnotyoutoday/cmcp/sdks/go/focus"
 
-	"github.com/itsnotyoutoday/cmcp/go/pack"
+	"github.com/itsnotyoutoday/cmcp/sdks/go/pack"
 	"github.com/itsnotyoutoday/gtf/internal/layout"
 )
 

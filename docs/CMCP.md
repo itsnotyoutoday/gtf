@@ -2,7 +2,7 @@
 
 CMCP is the CobraMUSH client protocol (spec: `~/mush/squat/cmcp/spec`): consoles, gauges, radar, a viewscreen and damage-control
 screens carried inside GMCP, while the game stays a text game. gtf is the **`cell` renderer class**: a terminal of 24-bit UTF-8 cells.
-Protocol logic lives in the shared Go core (`github.com/itsnotyoutoday/cmcp/go`: frame, msg, data, session, pack, fetch);
+Protocol logic lives in the shared Go core (`github.com/itsnotyoutoday/cmcp/sdks/go`: frame, msg, data, session, pack, fetch);
 gtf adds only rendering, keys and platform glue.
 
 A game that does not offer CMCP, or a gtf with `%cmcp off`, is plain text as always. Nothing CMCP is sent before gtf declared it.

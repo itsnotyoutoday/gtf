@@ -5,11 +5,11 @@ package client
 
 import (
 	"fmt"
-	"github.com/itsnotyoutoday/cmcp/go/textport"
+	"github.com/itsnotyoutoday/cmcp/sdks/go/textport"
 	"strconv"
 	"strings"
 
-	"github.com/itsnotyoutoday/cmcp/go/session"
+	"github.com/itsnotyoutoday/cmcp/sdks/go/session"
 	"github.com/itsnotyoutoday/gtfparser"
 )
 

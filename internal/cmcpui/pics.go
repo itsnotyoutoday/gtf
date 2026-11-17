@@ -5,11 +5,11 @@ package cmcpui
 
 import (
 	"fmt"
-	"github.com/itsnotyoutoday/cmcp/go/cellglyph"
+	"github.com/itsnotyoutoday/cmcp/sdks/go/cellglyph"
 	"math"
 	"strings"
 
-	"github.com/itsnotyoutoday/cmcp/go/pack"
+	"github.com/itsnotyoutoday/cmcp/sdks/go/pack"
 	"github.com/itsnotyoutoday/gtf/internal/layout"
 )
 

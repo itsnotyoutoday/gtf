@@ -19,12 +19,12 @@ import (
 	"sync"
 	"time"
 
-	"github.com/itsnotyoutoday/cmcp/go/fetch"
-	"github.com/itsnotyoutoday/cmcp/go/frame"
-	"github.com/itsnotyoutoday/cmcp/go/msg"
-	"github.com/itsnotyoutoday/cmcp/go/pack"
-	"github.com/itsnotyoutoday/cmcp/go/session"
-	"github.com/itsnotyoutoday/cmcp/go/theme"
+	"github.com/itsnotyoutoday/cmcp/sdks/go/fetch"
+	"github.com/itsnotyoutoday/cmcp/sdks/go/frame"
+	"github.com/itsnotyoutoday/cmcp/sdks/go/msg"
+	"github.com/itsnotyoutoday/cmcp/sdks/go/pack"
+	"github.com/itsnotyoutoday/cmcp/sdks/go/session"
+	"github.com/itsnotyoutoday/cmcp/sdks/go/theme"
 	"github.com/itsnotyoutoday/gtf/internal/cmcpui"
 	"github.com/itsnotyoutoday/gtfparser"
 )

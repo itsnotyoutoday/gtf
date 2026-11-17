@@ -15,7 +15,7 @@ package client
 
 import (
 	"fmt"
-	"github.com/itsnotyoutoday/cmcp/go/raster"
+	"github.com/itsnotyoutoday/cmcp/sdks/go/raster"
 	"io"
 	"os"
 	"path/filepath"

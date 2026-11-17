@@ -12,8 +12,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/itsnotyoutoday/cmcp/go/fetch"
-	"github.com/itsnotyoutoday/cmcp/go/msg"
+	"github.com/itsnotyoutoday/cmcp/sdks/go/fetch"
+	"github.com/itsnotyoutoday/cmcp/sdks/go/msg"
 	"github.com/itsnotyoutoday/gtf/internal/cmcpui"
 	"github.com/itsnotyoutoday/gtf/internal/ui/vt"
 	"github.com/itsnotyoutoday/gtfparser"
